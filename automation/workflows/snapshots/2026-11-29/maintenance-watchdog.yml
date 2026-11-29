@@ -16,6 +16,9 @@ jobs:
     name: Check daily maintenance and backups
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Check maintenance, failover, and backup freshness
         id: check
         env:
