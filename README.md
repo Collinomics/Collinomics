@@ -1,4 +1,3 @@
-
 <!-- COLLINOMICS V1 ENHANCED PREVIEW -->
 <div align="center">
 <img src="./assets/v1e-hero.svg" width="100%" alt="Custom neon Collinomics banner" />
