@@ -3,7 +3,7 @@ name: Daily Automation Backup
 on:
   schedule:
     # 07:17 Kampala time (UTC+3)
-    - cron: "17 4 * * *"
+    - cron: "30 4 * * *"
   workflow_dispatch:
   push:
     branches:
