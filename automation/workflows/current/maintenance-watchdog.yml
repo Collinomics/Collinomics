@@ -3,7 +3,7 @@ name: Maintenance Watchdog
 on:
   schedule:
     # 09:00 Kampala time (UTC+3), after daily backup and weekly repository backup.
-    - cron: "0 6 * * *"
+    - cron: "15 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -33,14 +33,14 @@ jobs:
             python -c 'import sys; from datetime import datetime,timezone; d=datetime.fromisoformat(sys.argv[1].replace("Z","+00:00")); print(int((datetime.now(timezone.utc)-d).total_seconds()/3600))' "$1" 2>/dev/null || echo 9999
           }
 
-          daily=$(gh run list --workflow daily-portfolio-health.yml --limit 1 --json conclusion,createdAt,url)
+          daily=$(gh run list --workflow daily-portfolio-health.yml --event schedule --limit 1 --json conclusion,createdAt,url)
           daily_conclusion=$(echo "$daily" | jq -r '.[0].conclusion // "missing"')
           daily_created=$(echo "$daily" | jq -r '.[0].createdAt // ""')
           daily_url=$(echo "$daily" | jq -r '.[0].url // ""')
           daily_age=9999
           if [ -n "$daily_created" ]; then daily_age=$(age_hours "$daily_created"); fi
 
-          fallback=$(gh run list --workflow maintenance-fallback.yml --limit 1 --json conclusion,createdAt,url)
+          fallback=$(gh run list --workflow maintenance-fallback.yml --event schedule --limit 1 --json conclusion,createdAt,url)
           fallback_conclusion=$(echo "$fallback" | jq -r '.[0].conclusion // "missing"')
           fallback_created=$(echo "$fallback" | jq -r '.[0].createdAt // ""')
           fallback_url=$(echo "$fallback" | jq -r '.[0].url // ""')
@@ -64,7 +64,7 @@ jobs:
             reason="$reason Fallback workflow has not completed within 3 hours ($fallback_url)."
           fi
 
-          sync=$(gh run list --workflow automation-backup.yml --limit 1 --json conclusion,createdAt,url)
+          sync=$(gh run list --workflow automation-backup.yml --event schedule --limit 1 --json conclusion,createdAt,url)
           sync_conclusion=$(echo "$sync" | jq -r '.[0].conclusion // "missing"')
           sync_created=$(echo "$sync" | jq -r '.[0].createdAt // ""')
           sync_url=$(echo "$sync" | jq -r '.[0].url // ""')
@@ -78,7 +78,7 @@ jobs:
             reason="$reason Daily automation backup has not completed within 3 hours ($sync_url)."
           fi
 
-          weekly=$(gh run list --workflow weekly-repository-backup.yml --limit 1 --json conclusion,createdAt,url)
+          weekly=$(gh run list --workflow weekly-repository-backup.yml --event schedule --limit 1 --json conclusion,createdAt,url)
           weekly_conclusion=$(echo "$weekly" | jq -r '.[0].conclusion // "missing"')
           weekly_created=$(echo "$weekly" | jq -r '.[0].createdAt // ""')
           weekly_url=$(echo "$weekly" | jq -r '.[0].url // ""')
