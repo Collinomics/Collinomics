@@ -18,7 +18,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: daily-portfolio-maintenance
+  group: maintenance-fallback
   cancel-in-progress: false
 
 jobs:

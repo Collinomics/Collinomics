@@ -12,7 +12,6 @@ on:
       - "README.md"
       - "assets/**"
       - "scripts/**"
-      - ".github/workflows/**"
       - ".github/dependabot.yml"
   push:
     branches:
