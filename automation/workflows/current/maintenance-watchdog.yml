@@ -3,7 +3,7 @@ name: Maintenance Watchdog
 on:
   schedule:
     # 09:00 Kampala time (UTC+3), after daily backup and weekly repository backup.
-    - cron: "15 6 * * *"
+    - cron: "15 22 * * *"
   workflow_dispatch:
 
 permissions:
