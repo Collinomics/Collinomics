@@ -3,7 +3,7 @@ name: Maintenance Fallback
 on:
   schedule:
     # 07:10 Kampala time (UTC+3), after the primary run.
-    - cron: "20 4 * * *"
+    - cron: "20 21 * * *"
   workflow_dispatch:
     inputs:
       force_fallback:
