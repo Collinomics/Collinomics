@@ -3,7 +3,7 @@ name: Daily Portfolio Maintenance
 on:
   schedule:
     # 06:37 Kampala time (UTC+3)
-    - cron: "37 3 * * *"
+    - cron: "41 3 * * *"
   workflow_dispatch:
   pull_request:
     branches:
