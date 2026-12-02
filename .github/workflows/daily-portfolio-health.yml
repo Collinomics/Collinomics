@@ -2,8 +2,8 @@ name: Daily Portfolio Maintenance
 
 on:
   schedule:
-    # 06:37 Kampala time (UTC+3)
-    - cron: "5 21 * * *"
+    # 12:07 AM Kampala time (UTC+3). Changing the cron also reactivates the schedule.
+    - cron: "7 21 * * *"
   workflow_dispatch:
   pull_request:
     branches:
