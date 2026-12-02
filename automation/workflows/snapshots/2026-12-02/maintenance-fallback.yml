@@ -2,8 +2,8 @@ name: Maintenance Fallback
 
 on:
   schedule:
-    # 07:10 Kampala time (UTC+3), after the primary run.
-    - cron: "20 21 * * *"
+    # 12:22 AM Kampala time (UTC+3), after the primary run; cron edit reactivates this schedule.
+    - cron: "22 21 * * *"
   workflow_dispatch:
     inputs:
       force_fallback:
@@ -43,7 +43,7 @@ jobs:
             exit 0
           fi
 
-          start_time="$(date -u -d "$(date -u +%F) 03:00 UTC" '+%Y-%m-%dT%H:%M:%SZ')"
+          start_time="$(python3 -c 'from datetime import datetime, timezone; from zoneinfo import ZoneInfo; d=datetime.now(ZoneInfo("Africa/Kampala")).replace(hour=0, minute=0, second=0, microsecond=0); print(d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))')"
           successes="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily-portfolio-health.yml/runs?branch=main&per_page=20" --jq "[.workflow_runs[] | select(.event == \"schedule\" and .created_at >= \"$start_time\" and .conclusion == \"success\")] | length")"
           if [ "$successes" -gt 0 ]; then
             echo "run_fallback=false" >> "$GITHUB_OUTPUT"
